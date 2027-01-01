@@ -111,3 +111,15 @@ footer{max-width:1240px;margin:0 auto;padding:1.6rem 1.2rem 2.6rem;color:#3c4a63
   #print-report h1{font-size:1.5rem} #print-report table{border-collapse:collapse;width:100%}
   #print-report td,#print-report th{border:1px solid #999;padding:.4rem .6rem;text-align:left}
 }
+
+/* upgrade: copilot / radar / qubo */
+.radar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem}
+.radar-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow)}
+.radar-card p{color:#3c4a63;font-size:.92rem}
+.qubo-table{border-collapse:collapse;font-size:.8rem}
+.qubo-table th,.qubo-table td{border:1px solid var(--line);padding:.28rem .45rem;text-align:center;min-width:2.2rem}
+.qubo-table th{background:#f4f7fc}
+.qubo-table td.q-empty{background:#fafcfe}
+.pareto-row{display:grid;grid-template-columns:3.2rem 1fr 9.5rem;gap:.6rem;align-items:center;margin:.45rem 0;font-size:.88rem}
+.pareto-bar{height:12px;background:#e8eef7;border-radius:99px;overflow:hidden}
+.pareto-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--violet))}
