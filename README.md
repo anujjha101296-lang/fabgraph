@@ -135,3 +135,8 @@ were **not in this workspace**, so vNext is standalone by design:
   First external target: Y Combinator Spring 2027 (deadline 22 Feb 2027,
   checked 1 Jan 2027) — pack in
   `~/workspace/goals/fabgraph-build-and-revenue/files/yc-application-pack.md`.
+
+## YC-readiness sprint (1 Jan 2027)
+Metrics/traction dashboard (honest zeros + targets), 90-second guided demo tour, data provenance badges,
+pilot ROI calculator (honest no-payback case), YC one-pager section, skip-link/focus/reduced-motion a11y.
+New: assets/yc.js, test/yc.test.js (6 tests; 23 total). Not deployed by builder — parent deploys.
