@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FabGraph — Semiconductor Supply-Chain Graph &amp; Private Dependency Risk</title>
-<meta name="description" content="Free public map of the semiconductor value chain, India-first. Plus the private dependency graph: what breaks in YOUR product line if one supplier slips.">
+<title>FabGraph — AI Risk Copilot &amp; Quantum-Ready Optimisation for Chip Supply Chains</title>
+<meta name="description" content="AI risk copilot for semiconductor supply chains: private dependency graph, disruption radar, and quantum-ready QUBO optimisation of mitigations. India-first, free public map.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ccircle cx='30' cy='65' r='11' fill='%23fff'/%3E%3Ccircle cx='70' cy='35' r='11' fill='%23f59e0b'/%3E%3Cpath d='M38 58 L62 42' stroke='%23fff' stroke-width='7'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -15,6 +15,9 @@
     <a href="#map">Public Map</a>
     <a href="#explorer">Graph Explorer</a>
     <a href="#private">Private Graph</a>
+    <a href="#copilot">AI Copilot</a>
+    <a href="#radar">Radar</a>
+    <a href="#qubo">QUBO Optimiser</a>
     <a href="#pilot" class="nav-cta">3-Week Pilot</a>
   </nav>
 </header>
@@ -22,13 +25,17 @@
 <main id="top">
   <section class="hero">
     <div>
-      <p class="eyebrow">Semiconductor supply chain, mapped where it can break</p>
-      <h1>The public map is free.<br>Your private dependency graph is where the money leaks.</h1>
-      <p class="lede">FabGraph maps <strong id="hero-companies">105</strong> chip companies across 12 value-chain stages, India-first.
-      Then it does what a public map cannot: load <em>your</em> products, IP, tools, foundry and OSAT — and answer
-      <strong>“what breaks if this one slips?”</strong> before it happens.</p>
+      <p class="eyebrow">AI risk copilot · quantum-ready optimisation · India-first</p>
+      <h1>What breaks if one supplier slips —<br>and what is the cheapest way to stop it?</h1>
+      <p class="lede">FabGraph is the <strong>AI risk copilot for chip supply chains</strong>. It maps
+      <strong id="hero-companies">105</strong> companies across 12 value-chain stages, India-first — then loads
+      <em>your</em> products, IP, tools, foundry and OSAT into a private dependency graph, watches for disruptions,
+      and solves the mitigation choice as a <strong>multivariate QUBO optimisation</strong>: which backup suppliers,
+      buffers and redesigns buy the most risk reduction per rupee. Quantum-ready formulation, solved classically today —
+      <strong>no quantum advantage claimed</strong>; the same matrix runs on an annealer or QAOA when hardware earns it.</p>
       <div class="hero-actions">
-        <a class="btn primary" href="#private">Try the blast-radius demo</a>
+        <a class="btn primary" href="#qubo">Run the QUBO optimiser</a>
+        <a class="btn" href="#copilot">Try the AI copilot</a>
         <a class="btn" href="#map">Explore the free map</a>
       </div>
       <p class="fineprint">Seed dataset, honestly labelled: researched vs inferred edges. No invented financials. See provenance in the footer.</p>
@@ -130,6 +137,63 @@
     </div>
   </section>
 
+
+  <section id="copilot" class="section alt">
+    <h2>AI Copilot <span class="tag paid">Demo</span></h2>
+    <p class="section-lede">Paste a vendor list or BOM. The copilot extracts entities, builds your private graph,
+    and answers plain-English risk questions from the graph logic.
+    <strong>Honest label:</strong> this demo uses rule-based entity matching against the seed dataset — no API key, nothing leaves your browser.
+    Production swaps in an LLM API with the same output shape.</p>
+    <div class="private-grid">
+      <div class="panel">
+        <h3>1 · Paste vendor / BOM text</h3>
+        <textarea id="copilot-input" rows="7" placeholder="EdgeVision SoC depends on Foundry wafer slot (N7)&#10;TSMC -> EdgeVision SoC&#10;OSAT A (packaging) -> EdgeVision SoC"></textarea>
+        <div class="row">
+          <button id="copilot-extract" class="btn primary small" type="button">Extract graph</button>
+          <button id="copilot-sample" class="btn small ghost" type="button">Load sample</button>
+        </div>
+      </div>
+      <div class="panel"><h3>2 · Extracted graph</h3><div id="copilot-result" aria-live="polite">
+        <p class="detail-empty">Extraction results appear here.</p></div></div>
+      <div class="panel">
+        <h3>3 · Ask in plain English</h3>
+        <input id="copilot-question" type="text" style="width:100%" placeholder="What breaks if TSMC slips?">
+        <div class="row" style="margin-top:.6rem"><button id="copilot-ask" class="btn primary small" type="button">Ask copilot</button></div>
+        <div id="copilot-answer" aria-live="polite"></div>
+        <p class="fineprint">Try: “What breaks if TSMC slips?”, “Who depends on EdgeVision SoC?”, “Show single-source risks”.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="radar" class="section">
+    <h2>Disruption Radar <span class="tag free">Simulated feed</span></h2>
+    <p class="section-lede">Events propagate through the graph to the companies and products they hit — then one click
+    re-optimises your mitigation set. <strong>These events are simulated for demonstration, not news.</strong>
+    Production ingests filings, export-control notices and supplier alerts against your private graph.</p>
+    <div id="radar-feed" class="radar-grid"></div>
+  </section>
+
+  <section id="qubo" class="section alt">
+    <h2>QUBO Optimiser <span class="tag paid">Quantum-ready</span></h2>
+    <p class="section-lede">Choosing mitigations is a multivariate combinatorial problem: every backup supplier, buffer
+    and redesign interacts — two actions covering the same dependency double-count their benefit.
+    FabGraph formulates it as a <strong>QUBO</strong> (binary action variables, cost − λ·risk-reduction on the diagonal,
+    overlap penalties off-diagonal, budget-cap penalty) and solves it today with <strong>simulated annealing (classical)</strong>,
+    verified against exact brute force at this size. Export the matrix and the identical problem runs on a quantum annealer
+    or QAOA later. <strong>We claim formulation-readiness, not quantum advantage.</strong></p>
+    <div class="controls">
+      <label>λ (risk aversion) <input id="qubo-lambda" type="number" step="0.1" min="0" value="1" style="width:6rem"></label>
+      <label>Budget ₹ lakh <input id="qubo-budget" type="number" step="5" min="0" value="80" style="width:7rem"></label>
+      <button id="qubo-run" class="btn primary small" type="button">Solve QUBO</button>
+      <button id="qubo-export" class="btn small" type="button" disabled>Export QUBO JSON (quantum-ready)</button>
+    </div>
+    <div class="private-grid">
+      <div class="panel"><h3>Optimal mitigation set</h3><div id="qubo-result" aria-live="polite"></div></div>
+      <div class="panel"><h3>Q matrix</h3><div id="qubo-matrix"></div></div>
+      <div class="panel"><div id="qubo-pareto"></div></div>
+    </div>
+  </section>
+
   <section id="pilot" class="section pilot">
     <h2>The 3-Week Pilot</h2>
     <div class="pilot-grid">
@@ -142,6 +206,8 @@
           <li>Your private dependency graph built with your team (products, IP, tools, foundry, OSAT, vendors)</li>
           <li>Blast-radius report: every single-source dependency ranked by products and revenue at risk</li>
           <li>Mitigation shortlist: second sources, buffer stock, licence and slot hedges — costed</li>
+          <li>QUBO-optimised mitigation set under your budget, with cost-vs-risk Pareto frontier (quantum-ready export)</li>
+          <li>Disruption radar on your graph: event → affected products → re-optimised mitigations</li>
           <li>A living graph your ops team keeps updated, not a one-off slide deck</li>
         </ul>
       </div>
@@ -151,7 +217,7 @@
         <p>Fixed price. 3 weeks. One product line.<br>50% to start, 50% on report delivery.</p>
         <a class="btn primary big" href="mailto:anujjha.101296@gmail.com?subject=FabGraph%203-week%20pilot%20—%20let's%20talk&body=Hi%20Anuj%2C%0A%0AWe'd%20like%20to%20discuss%20the%20FabGraph%20private%20dependency%20graph%20pilot.%0A%0ACompany%3A%0AProduct%20line%3A%0AWhat%20keeps%20us%20up%20at%20night%3A%0A">Start the pilot conversation</a>
         <a class="btn big" href="mailto:anujjha.101296@gmail.com?subject=FabGraph%20—%2025-min%20customer%20interview&body=Hi%20Anuj%2C%0A%0AHappy%20to%20do%20a%2025-minute%20interview%20about%20how%20we%20track%20supplier%20dependencies%20today.%0A%0ACompany%3A%0ARole%3A%0AGood%20times%3A%0A">Or: 25-min interview first</a>
-        <p class="fineprint">Built by Anuj Kumar Jha — MTech ECE-VLSI, IIIT Bangalore; quantum &amp; semiconductor engineer.</p>
+        <p class="fineprint">Built by Anuj Kumar Jha — MTech ECE-VLSI, IIIT Bangalore; quantum computing (hardware data, compilation, resource estimation) &amp; semiconductor engineer. India wedge first: Indian design/OSAT ecosystem the global maps under-cover.</p>
       </div>
     </div>
   </section>
@@ -167,5 +233,8 @@
 <script src="assets/data.js"></script>
 <script src="assets/logic.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/qubo.js"></script>
+<script src="assets/copilot.js"></script>
+<script src="assets/upgrade.js"></script>
 </body>
 </html>

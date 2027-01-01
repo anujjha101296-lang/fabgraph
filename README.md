@@ -116,3 +116,22 @@ were **not in this workspace**, so vNext is standalone by design:
    per-field citations; convert inferred edges to researched where provable.
 5. Only after paid pilots: hosted private graphs (auth, sharing, alerts when
    a tracked supplier slips), then subscription pricing.
+
+## Upgrade 2027-01-01 (evening): copilot + radar + QUBO
+
+- `assets/qubo.js` — mitigation selection as QUBO: binary actions, diagonal
+  cost − λ·risk-reduction, off-diagonal overlap (double-counting) penalties
+  and synergy bonuses, budget-cap penalty. Simulated-annealing solver
+  (classical, seeded), brute-force verifier, λ-Pareto, quantum-ready JSON
+  export (same matrix for annealer/QAOA). **No quantum advantage claimed.**
+- `assets/copilot.js` — AI copilot demo: rule-based entity extraction from
+  pasted vendor/BOM text (honestly labelled; production = LLM API, same
+  output shape), plain-English Q&A over blast-radius logic, simulated
+  disruption-radar events with graph propagation.
+- `assets/upgrade.js` — UI wiring: copilot, radar feed (SIMULATED labels),
+  QUBO matrix heatmap, convergence, Pareto bars, one-click radar→re-optimise.
+- Tests: `node --test test/logic.test.js test/qubo.test.js` (17 tests).
+- Positioning: AI risk copilot + quantum-ready optimisation, India wedge.
+  First external target: Y Combinator Spring 2027 (deadline 22 Feb 2027,
+  checked 1 Jan 2027) — pack in
+  `~/workspace/goals/fabgraph-build-and-revenue/files/yc-application-pack.md`.
