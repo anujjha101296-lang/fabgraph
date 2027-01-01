@@ -20,7 +20,7 @@ t('roi clamps inputs', () => {
   assert.strictEqual(r.expectedLossLakh, 0);
 });
 t('provenance stats', () => {
-  const s = yc.provenanceStats({ edges: [{ type: 'researched' }, { type: 'inferred' }, { type: 'inferred' }] });
-  assert.deepStrictEqual(s, { total: 3, researched: 1, inferred: 2, researchedPct: 33 });
+  const s = yc.provenanceStats({ edges: [{ type: 'researched', source: 'https://example.com' }, { type: 'researched' }, { type: 'inferred' }] });
+  assert.deepStrictEqual(s, { total: 3, researched: 2, inferred: 1, sourced: 1, sourcedPctOfResearched: 50, researchedPct: 67 });
 });
 console.log(n + ' yc tests pass');
