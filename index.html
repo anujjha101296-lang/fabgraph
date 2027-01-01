@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FabGraph — Semiconductor Supply-Chain Graph &amp; Private Dependency Risk</title>
+<meta name="description" content="Free public map of the semiconductor value chain, India-first. Plus the private dependency graph: what breaks in YOUR product line if one supplier slips.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ccircle cx='30' cy='65' r='11' fill='%23fff'/%3E%3Ccircle cx='70' cy='35' r='11' fill='%23f59e0b'/%3E%3Cpath d='M38 58 L62 42' stroke='%23fff' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>FabGraph</a>
+  <nav>
+    <a href="#map">Public Map</a>
+    <a href="#explorer">Graph Explorer</a>
+    <a href="#private">Private Graph</a>
+    <a href="#pilot" class="nav-cta">3-Week Pilot</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Semiconductor supply chain, mapped where it can break</p>
+      <h1>The public map is free.<br>Your private dependency graph is where the money leaks.</h1>
+      <p class="lede">FabGraph maps <strong id="hero-companies">105</strong> chip companies across 12 value-chain stages, India-first.
+      Then it does what a public map cannot: load <em>your</em> products, IP, tools, foundry and OSAT — and answer
+      <strong>“what breaks if this one slips?”</strong> before it happens.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#private">Try the blast-radius demo</a>
+        <a class="btn" href="#map">Explore the free map</a>
+      </div>
+      <p class="fineprint">Seed dataset, honestly labelled: researched vs inferred edges. No invented financials. See provenance in the footer.</p>
+    </div>
+    <div class="hero-stats" id="hero-stats" aria-label="Dataset statistics"></div>
+  </section>
+
+  <section id="map" class="section">
+    <h2>Public Map <span class="tag free">Free</span></h2>
+    <p class="section-lede">Search, filter by stage or country, click any company for its suppliers and customers.
+    Chokepoint score = documented dependents in this dataset (inferred edges count half) — a documentation signal, not gospel.</p>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search company, focus, country…" aria-label="Search companies">
+      <select id="stage-filter" aria-label="Filter by stage"><option value="">All 12 stages</option></select>
+      <select id="country-filter" aria-label="Filter by country"><option value="">All countries</option></select>
+      <select id="sort" aria-label="Sort companies">
+        <option value="chokepoint">Sort: chokepoint score</option>
+        <option value="name">Sort: name</option>
+        <option value="stage">Sort: value-chain stage</option>
+      </select>
+    </div>
+    <div class="map-layout">
+      <div>
+        <p id="result-count" class="result-count" role="status"></p>
+        <div id="company-grid" class="company-grid"></div>
+      </div>
+      <aside id="detail" class="detail" aria-live="polite">
+        <p class="detail-empty">Select a company to see who it depends on — and who depends on it.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="explorer" class="section alt">
+    <h2>Graph Explorer</h2>
+    <p class="section-lede">Layered by value-chain stage, left (materials) to right (systems). Click a node:
+    <span class="legend up">■ suppliers</span> <span class="legend down">■ customers</span> light up, everything else dims.
+    Solid line = researched edge, dashed = inferred.</p>
+    <div class="controls">
+      <input id="graph-search" type="search" placeholder="Find in graph…" aria-label="Find company in graph">
+      <button id="graph-reset" class="btn small" type="button">Reset view</button>
+      <span id="graph-status" class="result-count" role="status"></span>
+    </div>
+    <div class="graph-wrap"><svg id="graph" role="img" aria-label="Semiconductor supply-chain graph"></svg></div>
+  </section>
+
+  <section id="private" class="section">
+    <h2>Private Dependency Graph <span class="tag paid">The paid wedge</span></h2>
+    <p class="section-lede">This is the part no free public map can do — it needs <em>your</em> data.
+    Demo data for a fictional Indian fabless company is preloaded; edit it, import your CSV, then run a blast-radius analysis.
+    Everything stays in your browser (localStorage). Nothing is uploaded.</p>
+
+    <div class="private-grid">
+      <div class="panel">
+        <h3>Your nodes</h3>
+        <form id="node-form">
+          <input name="name" required placeholder="Name — e.g. TSMC N7 slot, Arm Cortex-A55 licence">
+          <div class="row">
+            <select name="type">
+              <option>Product</option><option>IP</option><option>EDA Tool</option><option>Foundry</option>
+              <option>OSAT</option><option>Vendor</option><option>Component</option><option>Customer</option>
+            </select>
+            <select name="criticality"><option>Normal</option><option>High</option><option>Critical</option></select>
+          </div>
+          <input name="owner" placeholder="Owner (optional)">
+          <button class="btn primary small" type="submit">Add node</button>
+        </form>
+        <h3>Dependency (supplier → dependent)</h3>
+        <form id="edge-form">
+          <div class="row">
+            <select name="from" id="edge-from" aria-label="Supplier"></select>
+            <span class="arrow" aria-hidden="true">→</span>
+            <select name="to" id="edge-to" aria-label="Dependent"></select>
+          </div>
+          <button class="btn small" type="submit">Add dependency</button>
+        </form>
+        <h3>CSV import</h3>
+        <p class="fineprint">Nodes: <code>name,type,criticality,owner</code><br>Edges: <code>supplier,dependent</code></p>
+        <textarea id="csv-input" rows="4" placeholder="supplier,dependent&#10;TSMC N7 slot,EdgeVision SoC"></textarea>
+        <div class="row">
+          <button id="csv-import" class="btn small" type="button">Import CSV</button>
+          <button id="demo-reset" class="btn small ghost" type="button">Restore demo data</button>
+        </div>
+        <p id="csv-status" class="result-count" role="status"></p>
+      </div>
+
+      <div class="panel">
+        <h3>Current graph</h3>
+        <div id="private-list"></div>
+      </div>
+
+      <div class="panel blast">
+        <h3>“What breaks if this slips?”</h3>
+        <label for="blast-select">Pick a node to fail:</label>
+        <select id="blast-select"></select>
+        <button id="blast-run" class="btn primary" type="button">Run blast-radius analysis</button>
+        <div id="blast-result" aria-live="polite"></div>
+        <button id="report-print" class="btn small" type="button" hidden>Print / save PDF report</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pilot" class="section pilot">
+    <h2>The 3-Week Pilot</h2>
+    <div class="pilot-grid">
+      <div>
+        <h3>The problem</h3>
+        <p>Public maps show the industry's graph. They cannot show <em>yours</em>: the one OSAT slot, the single EDA licence server,
+        the IP block with no second source, the foundry queue your launch date silently depends on. You find out when it slips.</p>
+        <h3>What you get in 3 weeks</h3>
+        <ul>
+          <li>Your private dependency graph built with your team (products, IP, tools, foundry, OSAT, vendors)</li>
+          <li>Blast-radius report: every single-source dependency ranked by products and revenue at risk</li>
+          <li>Mitigation shortlist: second sources, buffer stock, licence and slot hedges — costed</li>
+          <li>A living graph your ops team keeps updated, not a one-off slide deck</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <p class="price">₹1,49,999 <span>India</span></p>
+        <p class="price alt-price">$4,999 <span>global</span></p>
+        <p>Fixed price. 3 weeks. One product line.<br>50% to start, 50% on report delivery.</p>
+        <a class="btn primary big" href="mailto:anujjha.101296@gmail.com?subject=FabGraph%203-week%20pilot%20—%20let's%20talk&body=Hi%20Anuj%2C%0A%0AWe'd%20like%20to%20discuss%20the%20FabGraph%20private%20dependency%20graph%20pilot.%0A%0ACompany%3A%0AProduct%20line%3A%0AWhat%20keeps%20us%20up%20at%20night%3A%0A">Start the pilot conversation</a>
+        <a class="btn big" href="mailto:anujjha.101296@gmail.com?subject=FabGraph%20—%2025-min%20customer%20interview&body=Hi%20Anuj%2C%0A%0AHappy%20to%20do%20a%2025-minute%20interview%20about%20how%20we%20track%20supplier%20dependencies%20today.%0A%0ACompany%3A%0ARole%3A%0AGood%20times%3A%0A">Or: 25-min interview first</a>
+        <p class="fineprint">Built by Anuj Kumar Jha — MTech ECE-VLSI, IIIT Bangalore; quantum &amp; semiconductor engineer.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>FabGraph</strong> — original product and seed dataset. Not affiliated with any other supply-chain map.</p>
+  <p id="provenance" class="fineprint"></p>
+  <p class="fineprint">Corrections welcome: <a href="mailto:anujjha.101296@gmail.com?subject=FabGraph%20data%20correction">anujjha.101296@gmail.com</a> — company, field, and a source.</p>
+</footer>
+
+<div id="print-report" hidden></div>
+<script src="assets/data.js"></script>
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
