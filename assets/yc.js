@@ -4,7 +4,7 @@
 
   var METRICS = [
     { label: 'Companies mapped', now: 106, target: 500, note: '30 India-first' },
-    { label: 'Dependency edges', now: 344, target: 2000, note: '67 researched / 277 inferred; 11 edges carry a named source' },
+    { label: 'Dependency edges', now: 344, target: 2000, note: '67 researched / 277 inferred; 36 edges carry a named source' },
     { label: 'Customer interviews', now: 0, target: 10, note: 'outreach sent 1 Jan: 3 LinkedIn + 5 emails, 0 replies yet (2 auto-replies)' },
     { label: 'Paid pilots', now: 0, target: 3, note: '₹1,49,999 / $4,999, 3 weeks' },
     { label: 'Revenue', now: 0, target: 449997, note: '₹ — honest zero, no traction claimed', money: true },
@@ -41,7 +41,9 @@
   function provenanceStats(data) {
     var edges = (data && data.edges) || [];
     var researched = edges.filter(function (e) { return e.type === 'researched'; }).length;
-    return { total: edges.length, researched: researched, inferred: edges.length - researched,
+    var sourced = edges.filter(function (e) { return !!e.source; }).length;
+    return { total: edges.length, researched: researched, inferred: edges.length - researched, sourced: sourced,
+      sourcedPctOfResearched: researched ? Math.round(100 * sourced / researched) : 0,
       researchedPct: edges.length ? Math.round(100 * researched / edges.length) : 0 };
   }
 
@@ -71,6 +73,7 @@
     prov.innerHTML =
       '<span class="badge researched">● Researched edge — ' + s.researched + ' (' + s.researchedPct + '%)</span>' +
       '<span class="badge inferred">○ Inferred edge — ' + s.inferred + ' (segment reasoning, counts half)</span>' +
+      '<span class="badge seed">\u00a7 Source on file — ' + s.sourced + ' of ' + s.researched + ' researched (' + s.sourcedPctOfResearched + '%), backfill continuing</span>' +
       '<span class="badge seed">Seed dataset · no invented financials · corrections with source welcome</span>';
   }
 

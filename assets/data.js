@@ -974,17 +974,26 @@ window.FABGRAPH_DATA = {
   {
    "from": "asml",
    "to": "tsmc",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://siliconcanals.com/asml-euv-lithography-advanced-chips/",
+   "note": "Named among ASML's biggest EUV customers (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "asml",
    "to": "samsung",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://siliconcanals.com/asml-euv-lithography-advanced-chips/",
+   "note": "Named among ASML's biggest EUV customers (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "asml",
    "to": "intel",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://siliconcanals.com/asml-euv-lithography-advanced-chips/",
+   "note": "Named among ASML's biggest EUV customers (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "asml",
@@ -994,12 +1003,18 @@ window.FABGRAPH_DATA = {
   {
    "from": "asml",
    "to": "skhynix",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://siliconcanals.com/asml-euv-lithography-advanced-chips/",
+   "note": "Named among ASML's biggest EUV customers (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "asml",
    "to": "micron",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://siliconcanals.com/asml-euv-lithography-advanced-chips/",
+   "note": "Named among ASML's biggest EUV customers (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "amat",
@@ -1777,37 +1792,58 @@ window.FABGRAPH_DATA = {
   {
    "from": "arm",
    "to": "qualcomm",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://www.equationseries.com/books/ai/companies/arm-holdings/",
+   "note": "Named Arm customer/licensee (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "arm",
    "to": "apple",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://www.equationseries.com/books/ai/companies/arm-holdings/",
+   "note": "Named Arm customer/licensee (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "arm",
    "to": "mediatek",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://www.equationseries.com/books/ai/companies/arm-holdings/",
+   "note": "Named Arm customer/licensee (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "arm",
    "to": "nvidia",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://www.equationseries.com/books/ai/companies/arm-holdings/",
+   "note": "Named Arm customer/licensee (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "arm",
    "to": "microsoft",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://www.equationseries.com/books/ai/companies/arm-holdings/",
+   "note": "Named Arm customer/licensee (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "arm",
    "to": "aws",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://www.equationseries.com/books/ai/companies/arm-holdings/",
+   "note": "Named Arm customer/licensee (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "arm",
    "to": "google",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://www.equationseries.com/books/ai/companies/arm-holdings/",
+   "note": "Named Arm customer/licensee (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "arm",
@@ -1887,52 +1923,82 @@ window.FABGRAPH_DATA = {
   {
    "from": "tsmc",
    "to": "nvidia",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://en.wikipedia.org/wiki/TSMC",
+   "note": "Named TSMC customer (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "tsmc",
    "to": "amd",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://en.wikipedia.org/wiki/TSMC",
+   "note": "Named TSMC customer (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "tsmc",
    "to": "apple",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://en.wikipedia.org/wiki/TSMC",
+   "note": "Named TSMC customer (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "tsmc",
    "to": "qualcomm",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://en.wikipedia.org/wiki/TSMC",
+   "note": "Named TSMC customer (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "tsmc",
    "to": "broadcom",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://en.wikipedia.org/wiki/TSMC",
+   "note": "Named TSMC customer (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "tsmc",
    "to": "mediatek",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://en.wikipedia.org/wiki/TSMC",
+   "note": "Named TSMC customer (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "tsmc",
    "to": "marvell",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://en.wikipedia.org/wiki/TSMC",
+   "note": "Named TSMC customer (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "tsmc",
    "to": "google",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://cacm.acm.org/opinion/tsmc-manufacturing-as-an-innovation-platform",
+   "note": "Named in TSMC customer list, Communications of the ACM (checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "tsmc",
    "to": "aws",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://cacm.acm.org/opinion/tsmc-manufacturing-as-an-innovation-platform",
+   "note": "Named in TSMC customer list, Communications of the ACM (checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "tsmc",
    "to": "microsoft",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://cacm.acm.org/opinion/tsmc-manufacturing-as-an-innovation-platform",
+   "note": "Named in TSMC customer list, Communications of the ACM (checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "samsung",
@@ -2161,12 +2227,18 @@ window.FABGRAPH_DATA = {
   {
    "from": "skhynix",
    "to": "nvidia",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://semiconductorx.com/chip-type-hbm.html",
+   "note": "HBM supply relationship documented in HBM supply-chain reference (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "skhynix",
    "to": "amd",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://semiconductorx.com/chip-type-hbm.html",
+   "note": "HBM supply relationship documented in HBM supply-chain reference (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "skhynix",
@@ -2201,7 +2273,10 @@ window.FABGRAPH_DATA = {
   {
    "from": "micron",
    "to": "nvidia",
-   "type": "researched"
+   "type": "researched",
+   "source": "https://semiconductorx.com/chip-type-hbm.html",
+   "note": "HBM supply relationship documented in HBM supply-chain reference (secondary source, checked 2027-01-01)",
+   "checked": "2027-01-01"
   },
   {
    "from": "micron",
@@ -2725,6 +2800,6 @@ window.FABGRAPH_DATA = {
    "checked": "2027-01-01"
   }
  ],
- "provenance": "Original FabGraph seed dataset, hand-curated 2027-01-01. No wafergraph code, data or branding copied. Researched edge = public source named on the edge (source + note + checked date where shown); older researched edges are widely documented relationships pending per-edge source backfill. Inferred = segment-typical hypothesis, not a verified contract. Company focus lines are one-line summaries, not audited data. No revenue/market-cap figures are shown because none were verified."
+ "provenance": "Original FabGraph seed dataset, hand-curated 2027-01-01. No wafergraph code, data or branding copied. Researched edge = widely documented relationship; 36 of 67 researched edges carry a named source + note + checked date (\\u00a7 in UI), backfill continuing. Inferred = segment-typical hypothesis, not a verified contract. Company focus lines are one-line summaries, not audited data. No revenue/market-cap figures are shown because none were verified."
 };
-if (typeof module !== 'undefined') module.exports = window.FABGRAPH_DATA;
+if (typeof module !== 'undefined' && module.exports) module.exports = window.FABGRAPH_DATA;
