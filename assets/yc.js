@@ -3,16 +3,16 @@
   'use strict';
 
   var METRICS = [
-    { label: 'Companies mapped', now: 105, target: 500, note: '29 India-first' },
-    { label: 'Dependency edges', now: 337, target: 2000, note: '59 researched / 278 inferred' },
-    { label: 'Customer interviews', now: 0, target: 10, note: 'first-10 list ready, outreach awaiting approval' },
+    { label: 'Companies mapped', now: 106, target: 500, note: '30 India-first' },
+    { label: 'Dependency edges', now: 344, target: 2000, note: '67 researched / 277 inferred; 11 edges carry a named source' },
+    { label: 'Customer interviews', now: 0, target: 10, note: 'outreach sent 1 Jan: 3 LinkedIn + 5 emails, 0 replies yet (2 auto-replies)' },
     { label: 'Paid pilots', now: 0, target: 3, note: '₹1,49,999 / $4,999, 3 weeks' },
     { label: 'Revenue', now: 0, target: 449997, note: '₹ — honest zero, no traction claimed', money: true },
     { label: 'LOIs / design partners', now: 0, target: 2, note: 'post-interview goal' }
   ];
 
   var TOUR = [
-    { target: '#map', title: '1 · The free public map', text: '105 companies, 12 stages, India-first. This is the top of funnel — and the part anyone can copy.', secs: 15 },
+    { target: '#map', title: '1 · The free public map', text: '106 companies, 12 stages, India-first. This is the top of funnel — and the part anyone can copy.', secs: 15 },
     { target: '#private', title: '2 · Your private graph', text: 'The paid wedge: your products, IP, tools, foundry, OSAT. No public map can show this.', secs: 20 },
     { target: '#radar', title: '3 · Disruption radar', text: 'An event propagates through the graph to exactly the products it hits. Simulated feed, labelled.', secs: 15 },
     { target: '#qubo', title: '4 · QUBO optimiser', text: 'Mitigation choice is multivariate combinatorial optimisation. QUBO formulation, classical solver today, quantum-ready export.', secs: 25 },

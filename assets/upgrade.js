@@ -21,7 +21,7 @@
     copilotGraph = r;
     $('copilot-result').innerHTML =
       '<p><strong>' + r.nodes.length + ' node(s), ' + r.edges.length + ' edge(s) extracted.</strong> ' +
-      'Matched to dataset: ' + (r.matched.map(esc).join(', ') || 'none') + '.<br>' +
+      'Matched to dataset: ' + (r.matched.map(esc).join(', ') || 'none') + ' (' + r.confidence + '% of nodes matched — unmatched nodes need your review).<br>' +
       '<span class="fineprint">' + esc(r.method) + '. Review before acting.</span></p>' +
       '<ul>' + r.nodes.map(function (n) {
         return '<li>' + esc(n.name) + ' <span class="type">(' + esc(n.type) + ')</span></li>';
@@ -66,7 +66,10 @@
           ' tracked companies downstream</strong> in the public graph' +
           (r.affectedNames.length ? ': ' + r.affectedNames.map(esc).join(', ') +
             (r.affectedCount > r.affectedNames.length ? '…' : '') : '') +
-          '.</p><p class="fineprint">Propagation over seed dataset (researched + inferred edges). Simulated event — not news.</p>';
+          '.</p><p><strong>' + r.indiaAffectedCount + ' in India</strong>' +
+          (r.indiaAffectedNames.length ? ': ' + r.indiaAffectedNames.map(esc).join(', ') : '') +
+          '.</p><p class="fineprint">Propagation over seed dataset; ' + r.inferredSharePct +
+          '% of the propagation edges are inferred (hypotheses), the rest researched. Simulated event — not news.</p>';
         highlightPublic(r.affectedIds.concat(event.companyIds));
       } else {
         runQUBO(event.quboBoost);

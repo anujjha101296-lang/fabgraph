@@ -61,9 +61,20 @@
   }
 
   function chip(edge, otherId) {
+    var title = edge.type + ' edge' + (edge.note ? ': ' + edge.note : '') +
+      (edge.checked ? ' (checked ' + edge.checked + ')' : '');
     return '<button type="button" class="chip ' + edge.type + '" data-id="' + otherId +
-      '" title="' + edge.type + ' edge">' + esc(byId[otherId].name) +
-      (edge.type === 'inferred' ? ' ~' : '') + '</button>';
+      '" title="' + esc(title) + '">' + esc(byId[otherId].name) +
+      (edge.type === 'inferred' ? ' ~' : '') + (edge.source ? ' §' : '') + '</button>';
+  }
+  function sourceList(id, n) {
+    var rows = n.suppliers.concat(n.customers).filter(function (e) { return e.source; });
+    if (!rows.length) return '';
+    return '<h4>Sources (§)</h4><ul class="fineprint">' + rows.map(function (e) {
+      return '<li>' + esc(byId[e.from].name) + ' → ' + esc(byId[e.to].name) + ' (' + e.type +
+        (e.checked ? ', checked ' + e.checked : '') + '): ' + esc(e.note || '') +
+        ' <a href="' + esc(e.source) + '" target="_blank" rel="noopener">source</a></li>';
+    }).join('') + '</ul>';
   }
   function selectCompany(id, scrollDetail) {
     selectedId = id;
@@ -81,7 +92,8 @@
       (n.suppliers.map(function (e) { return chip(e, e.from); }).join('') || '<span class="fineprint">None tracked yet.</span>') +
       '<h4>Depended on by (' + n.customers.length + ')</h4>' +
       (n.customers.map(function (e) { return chip(e, e.to); }).join('') || '<span class="fineprint">None tracked yet.</span>') +
-      '<p class="fineprint">~ = inferred (segment-typical) edge: a hypothesis to confirm, not a verified contract.</p>' +
+      '<p class="fineprint">~ = inferred (segment-typical) edge: a hypothesis to confirm, not a verified contract. § = source on file, listed below.</p>' +
+      sourceList(id, n) +
       '<a class="btn small" href="#explorer">See in graph explorer</a>';
     Array.prototype.forEach.call($('detail').querySelectorAll('.chip'), function (el) {
       el.addEventListener('click', function () { selectCompany(el.dataset.id, false); renderGrid(); });

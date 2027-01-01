@@ -94,7 +94,7 @@ window.FABGRAPH_DATA = {
    "stage": 6,
    "stageName": "Chip Design",
    "position": "Emerging",
-   "focus": "Power semiconductor design"
+   "focus": "Power semiconductor design — Infineon acquisition announced 24 Aug 2026, no longer independent"
   },
   {
    "id": "calligo",
@@ -959,6 +959,15 @@ window.FABGRAPH_DATA = {
    "stageName": "Systems & AI",
    "position": "Leader",
    "focus": "Cloud and custom silicon (Trainium/Graviton)"
+  },
+  {
+   "id": "bharatsemi",
+   "name": "Bharat Semi / 3rdiTech",
+   "country": "India",
+   "stage": 6,
+   "stageName": "Chip Design",
+   "position": "Emerging",
+   "focus": "Programmable image sensors; fabless, foundry partner not publicly named (checked 1 Jan 2027)"
   }
  ],
  "edges": [
@@ -1575,7 +1584,10 @@ window.FABGRAPH_DATA = {
   {
    "from": "cadence",
    "to": "bigendian",
-   "type": "inferred"
+   "type": "researched",
+   "source": "https://onebase.whitefordresearch.com/company/semibase/bigendian-semiconductors",
+   "note": "Strategic partnership; Cadence digital implementation/signoff flow for Project VASU SoC (announced May 2025, aggregator source — primary release to confirm)",
+   "checked": "2027-01-01"
   },
   {
    "from": "cadence",
@@ -1990,7 +2002,10 @@ window.FABGRAPH_DATA = {
   {
    "from": "tataelec",
    "to": "mindgrove",
-   "type": "inferred"
+   "type": "inferred",
+   "source": "https://inc42.com/buzz/mindgrove-targets-commercial-chip-shipments-by-march-2027/",
+   "note": "OSAT talks reported — not confirmed supply",
+   "checked": "2027-01-01"
   },
   {
    "from": "tataelec",
@@ -2000,7 +2015,10 @@ window.FABGRAPH_DATA = {
   {
    "from": "tataelec",
    "to": "fermionic",
-   "type": "inferred"
+   "type": "researched",
+   "source": "https://inc42.com/startups/can-fermionic-outpace-qualcomm-nxp-with-its-gan-based-rf-chips/",
+   "note": "Tata Electronics partnership reported; scope to confirm in interview",
+   "checked": "2027-01-01"
   },
   {
    "from": "tataelec",
@@ -2055,7 +2073,10 @@ window.FABGRAPH_DATA = {
   {
    "from": "kaynes",
    "to": "mindgrove",
-   "type": "inferred"
+   "type": "inferred",
+   "source": "https://inc42.com/buzz/mindgrove-targets-commercial-chip-shipments-by-march-2027/",
+   "note": "OSAT talks reported — not confirmed supply",
+   "checked": "2027-01-01"
   },
   {
    "from": "tessolve",
@@ -2646,8 +2667,64 @@ window.FABGRAPH_DATA = {
    "from": "qnulabs",
    "to": "microsoft",
    "type": "inferred"
+  },
+  {
+   "from": "tsmc",
+   "to": "mindgrove",
+   "type": "researched",
+   "source": "https://inc42.com/buzz/mindgrove-targets-commercial-chip-shipments-by-march-2027/",
+   "note": "TSMC fab; OSAT talks with Kaynes/CG/Tata reported, not confirmed supply",
+   "checked": "2027-01-01"
+  },
+  {
+   "from": "tsmc",
+   "to": "netrasemi",
+   "type": "researched",
+   "source": "https://exceptional.technology/netrasemi-a2000-india-edge-ai-chip/",
+   "note": "NETRA A2000 12nm TSMC silicon",
+   "checked": "2027-01-01"
+  },
+  {
+   "from": "tsmc",
+   "to": "morphing",
+   "type": "researched",
+   "source": "https://www.ivycapventures.com/portfolio/morphing-machines",
+   "note": "MuDRA/REDEFINE 28nm TSMC silicon",
+   "checked": "2027-01-01"
+  },
+  {
+   "from": "tsmc",
+   "to": "calligo",
+   "type": "researched",
+   "source": "https://www.prnewswire.com/in/news-releases/calligo-technologies-unveils-revolutionary-worlds-first-posit-enabled-risc-v-cpu-for-general-purpose-computing-302161409.html",
+   "note": "TUNGA Posit RISC-V CPU on TSMC 28nm",
+   "checked": "2027-01-01"
+  },
+  {
+   "from": "tsmc",
+   "to": "vervesemi",
+   "type": "researched",
+   "source": "https://ddnews.gov.in/en/ashwini-vaishnaw-launches-design-pillar-under-semicon-2-0-to-boost-indigenous-chip-development/",
+   "note": "DD News: five chips fabricated at UMC and TSMC",
+   "checked": "2027-01-01"
+  },
+  {
+   "from": "umc",
+   "to": "vervesemi",
+   "type": "researched",
+   "source": "https://ddnews.gov.in/en/ashwini-vaishnaw-launches-design-pillar-under-semicon-2-0-to-boost-indigenous-chip-development/",
+   "note": "DD News: five chips fabricated at UMC and TSMC",
+   "checked": "2027-01-01"
+  },
+  {
+   "from": "cgsemi",
+   "to": "mindgrove",
+   "type": "inferred",
+   "source": "https://inc42.com/buzz/mindgrove-targets-commercial-chip-shipments-by-march-2027/",
+   "note": "OSAT talks reported — not confirmed supply",
+   "checked": "2027-01-01"
   }
  ],
- "provenance": "Original FabGraph seed dataset, hand-curated 2027-01-01 from general public knowledge of the semiconductor value chain. No wafergraph code, data or branding copied. 'Researched' = widely documented public supplier/customer relationship. 'Inferred' = segment-typical relationship, a hypothesis to confirm, not a verified contract. Company focus lines are one-line summaries, not audited data. No revenue/market-cap figures are shown because none were verified for this seed."
+ "provenance": "Original FabGraph seed dataset, hand-curated 2027-01-01. No wafergraph code, data or branding copied. Researched edge = public source named on the edge (source + note + checked date where shown); older researched edges are widely documented relationships pending per-edge source backfill. Inferred = segment-typical hypothesis, not a verified contract. Company focus lines are one-line summaries, not audited data. No revenue/market-cap figures are shown because none were verified."
 };
 if (typeof module !== 'undefined') module.exports = window.FABGRAPH_DATA;

@@ -27,11 +27,24 @@
   function extract(text, companies) {
     text = String(text || '');
     var lower = text.toLowerCase(), nodes = {}, edges = [], matched = [];
+    // Canonical alias map so "Cadence" and "Cadence Design Systems" are one node.
+    var alias = {};
+    (companies || []).forEach(function (c) {
+      alias[slug(c.name)] = c;
+      var first = c.name.split(/[\s(]/)[0];
+      if (first.length >= 4) alias[slug(first)] = c;
+    });
     function addNode(name, type, criticality) {
+      var canon = alias[slug(name)];
+      if (canon && !type) { name = canon.name; }
       var id = slug(name);
       if (!nodes[id]) nodes[id] = { id: id, name: name, type: type || guessType(name),
-        criticality: criticality || (/critical|single.?source|sole/i.test(text) ? 'High' : 'Normal'), owner: '' };
+        criticality: criticality || 'Normal', owner: '' };
+      else if (criticality === 'High') nodes[id].criticality = 'High';
       return nodes[id];
+    }
+    function lineCriticality(line) {
+      return /critical|single.?source|sole.?source|only supplier/i.test(line) ? 'High' : 'Normal';
     }
     (companies || []).forEach(function (c) {
       var first = c.name.split(/[\s(]/)[0];
@@ -49,20 +62,22 @@
               line.match(/^\s*(.+?)\s+depends on\s+(.+?)\s*$/i);
       if (m) {
         var depends = /depends on/i.test(line);
-        var a = addNode(m[depends ? 2 : 1].replace(/^[-*•\s]+/, '').trim());
-        var b = addNode(m[depends ? 1 : 2].trim());
+        var crit = lineCriticality(line);
+        var a = addNode(m[depends ? 2 : 1].replace(/^[-*•\s]+/, '').trim(), null, crit);
+        var b = addNode(m[depends ? 1 : 2].trim(), null, 'Normal');
         if (a.id !== b.id && !edges.some(function (e) { return e.from === a.id && e.to === b.id; }))
           edges.push({ from: a.id, to: b.id, type: 'private' });
         return;
       }
       var item = line.replace(/^[-*•\d.)\s]+/, '').trim();
       if (item.length >= 3 && item.length <= 60 && /[A-Z]/.test(item) && !/^(vendor|supplier|item|component|name)$/i.test(item))
-        addNode(item.split(/[:,-]/)[0].trim());
+        addNode(item.split(/[:,-]/)[0].trim(), null, lineCriticality(line));
     });
     var nodeList = Object.values(nodes);
     return { nodes: nodeList, edges: edges, matched: matched,
              unmatched: nodeList.filter(function (n) { return matched.indexOf(n.name) === -1; })
                                 .map(function (n) { return n.name; }),
+             confidence: nodeList.length ? Math.round(100 * matched.length / nodeList.length) : 0,
              method: 'rule-based demo extraction (production: LLM API)' };
   }
 
@@ -148,9 +163,18 @@
       r.affected.forEach(function (x) { affected[x] = 1; });
       products += r.products.length;
     });
-    var ids = Object.keys(affected);
+    var ids = Object.keys(affected).sort();
+    var byId = {}; companies.forEach(function (c) { byId[c.id] = c; });
+    var india = ids.filter(function (id) { return byId[id] && byId[id].country === 'India'; });
+    var inSet = {}; ids.concat(event.companyIds).forEach(function (id) { inSet[id] = 1; });
+    var propEdges = edges.filter(function (e) { return inSet[e.from] && affected[e.to]; });
+    var inferred = propEdges.filter(function (e) { return e.type === 'inferred'; }).length;
     return { affectedIds: ids, affectedCount: ids.length,
-             affectedNames: ids.slice(0, 12).map(function (id) { return nameOf(nodes, id); }) };
+             affectedNames: ids.slice(0, 12).map(function (id) { return nameOf(nodes, id); }),
+             indiaAffectedCount: india.length,
+             indiaAffectedNames: india.slice(0, 8).map(function (id) { return nameOf(nodes, id); }),
+             propagationEdges: propEdges.length,
+             inferredSharePct: propEdges.length ? Math.round(100 * inferred / propEdges.length) : 0 };
   }
 
   var api = { extract: extract, answer: answer, RADAR_EVENTS: RADAR_EVENTS, propagate: propagate };
