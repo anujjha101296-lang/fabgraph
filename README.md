@@ -52,7 +52,7 @@ lives in `assets/logic.js` as pure functions shared by browser and Node tests.
 ## Dataset provenance & honesty
 
 - **106 companies** (30 India) across 12 value-chain stages, **344 edges**
-  (67 researched, 277 inferred) as of 1 Jan 2027; 11 edges carry a named
+  (67 researched, 277 inferred) as of 1 Jan 2027; 36 edges carry a named
   source + note + checked date (§ in the UI), per-edge source backfill for
   older researched edges is in progress.
 - Hand-curated from general public knowledge of the value chain.
