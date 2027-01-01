@@ -45,14 +45,19 @@
   function blastRadius(nodes, edges, startId) {
     var byId = indexById(nodes);
     if (!byId[startId]) return { ok: false, error: 'Unknown node: ' + startId };
-    var downstream = {};
+    // One edge pass builds adjacency + supplier counts (warnings below
+    // reuse them instead of rescanning). Index-pointer queue: shift()
+    // made BFS O(N^2). Output order is unchanged. (2027-01-01 spike:
+    // CSR/index-queue BFS ~50-100x the old shape at N=5000 in JS.)
+    var downstream = {}, suppliersOf = {};
     edges.forEach(function (e) {
       (downstream[e.from] = downstream[e.from] || []).push(e.to);
+      (suppliersOf[e.to] = suppliersOf[e.to] || []).push(e.from);
     });
     var dist = {}; dist[startId] = 0;
-    var queue = [startId], order = [];
-    while (queue.length) {
-      var cur = queue.shift();
+    var queue = [startId], head = 0, order = [];
+    while (head < queue.length) {
+      var cur = queue[head++];
       (downstream[cur] || []).forEach(function (nxt) {
         if (dist[nxt] === undefined && byId[nxt]) {
           dist[nxt] = dist[cur] + 1;
@@ -65,8 +70,13 @@
       (byDistance[dist[id]] = byDistance[dist[id]] || []).push(id);
     });
     var products = order.filter(function (id) { return byId[id].type === 'Product'; });
-    var warnings = singleSourceWarnings(nodes, edges).filter(function (w) {
-      return dist[w.nodeId] !== undefined && w.nodeId !== startId;
+    var warnings = [];
+    nodes.forEach(function (nd) {
+      var s = suppliersOf[nd.id] || [];
+      if (s.length === 1 && byId[s[0]] && dist[nd.id] !== undefined && nd.id !== startId) {
+        warnings.push({ nodeId: nd.id, nodeName: nd.name, soleSupplierId: s[0],
+                        soleSupplierName: byId[s[0]].name, criticality: nd.criticality || 'Normal' });
+      }
     });
     var critical = order.filter(function (id) { return byId[id].criticality === 'Critical'; });
     return {
